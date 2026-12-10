@@ -56,8 +56,99 @@
           <p>Tasks whose due date has already passed.</p>
         </article>
       </section>
+      <section id="create-task" aria-labelledby="create-task-heading">
+        <h2 id="create-task-heading">Create a New Task</h2>
 
-      <!-- Milestone 4+: Additional sections will be added inside <main> -->
+        <form action="#" method="post">
+          <fieldset>
+            <legend>Task Details</legend>
+
+            <p>
+              <label for="task-title">Task Title:</label>
+              <input
+                type="text"
+                id="task-title"
+                name="task_title"
+                placeholder="e.g., Complete HTML5 assignment"
+                required
+              />
+            </p>
+
+            <p>
+              <label for="task-description">Description:</label>
+              <textarea
+                id="task-description"
+                name="task_description"
+                rows="4"
+                cols="40"
+                placeholder="Add details about what needs to be done..."
+              ></textarea>
+            </p>
+
+            <p>
+              <label for="task-due-date">Due Date:</label>
+              <input
+                type="date"
+                id="task-due-date"
+                name="task_due_date"
+                required
+              />
+            </p>
+          </fieldset>
+
+          <fieldset>
+            <legend>Task Organization &amp; Reminder</legend>
+
+            <p>
+              <label for="task-priority">Priority:</label>
+              <select id="task-priority" name="task_priority" required>
+                <option value="">-- Select Priority --</option>
+                <option value="low">Low</option>
+                <option value="medium">Medium</option>
+                <option value="high">High</option>
+              </select>
+            </p>
+
+            <p>
+              <label for="task-category">Category:</label>
+              <select id="task-category" name="task_category" required>
+                <option value="">-- Select Category --</option>
+                <option value="personal">Personal</option>
+                <option value="education">Education</option>
+                <option value="work">Work</option>
+                <option value="health">Health</option>
+                <option value="other">Other</option>
+              </select>
+            </p>
+
+            <p>
+              <label for="task-status">Status:</label>
+              <select id="task-status" name="task_status" required>
+                <option value="">-- Select Status --</option>
+                <option value="pending">Pending</option>
+                <option value="in-progress">In Progress</option>
+                <option value="completed">Completed</option>
+              </select>
+            </p>
+
+            <p>
+              <input
+                type="checkbox"
+                id="task-reminder"
+                name="task_reminder"
+                value="yes"
+              />
+              <label for="task-reminder">Enable task reminder</label>
+            </p>
+          </fieldset>
+
+          <p>
+            <button type="submit">Submit Task</button>
+          </p>
+        </form>
+      </section>
+
+      <!-- Milestone 5+: Task list, categories, and search sections will be added inside <main> -->
     </main>
   </body>
 </html>
