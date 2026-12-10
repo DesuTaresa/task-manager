@@ -148,7 +148,165 @@
         </form>
       </section>
 
-      <!-- Milestone 5+: Task list, categories, and search sections will be added inside <main> -->
+      <section id="tasks" aria-labelledby="tasks-heading">
+        <h2 id="tasks-heading">My Tasks</h2>
+        <p>Track your upcoming, in-progress, and completed tasks below.</p>
+
+        <table>
+          <caption>
+            Current Personal and Professional Tasks
+          </caption>
+          <thead>
+            <tr>
+              <th scope="col">Done</th>
+              <th scope="col">Task Title</th>
+              <th scope="col">Description</th>
+              <th scope="col">Due Date</th>
+              <th scope="col">Priority</th>
+              <th scope="col">Category</th>
+              <th scope="col">Status</th>
+              <th scope="col">Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>
+                <input type="checkbox" id="task-1-done" name="task_1_done" />
+                <label for="task-1-done">Done</label>
+              </td>
+              <td>Assignment</td>
+              <td>Complete HTML5 Bootcamp Assignment</td>
+              <td><time datetime="2026-12-12">Dec 12, 2026</time></td>
+              <td>High</td>
+              <td>Education</td>
+              <td>In Progress</td>
+              <td>
+                <button
+                  type="button"
+                  aria-label="Edit Complete HTML5 Bootcamp Assignment"
+                >
+                  Edit
+                </button>
+                <button
+                  type="button"
+                  aria-label="Delete Complete HTML5 Bootcamp Assignment"
+                >
+                  Delete
+                </button>
+              </td>
+            </tr>
+
+            <tr>
+              <td>
+                <input type="checkbox" id="task-2-done" name="task_2_done" />
+                <label for="task-2-done">Done</label>
+              </td>
+              <td>Summary</td>
+              <td>Summarize what you done in the week.</td>
+              <td><time datetime="2026-12-14">Dec 14, 2026</time></td>
+              <td>High</td>
+              <td>Work</td>
+              <td>Pending</td>
+              <td>
+                <button
+                  type="button"
+                  aria-label="Edit Prepare Weekly Sprint Summary"
+                >
+                  Edit
+                </button>
+                <button
+                  type="button"
+                  aria-label="Delete Prepare Weekly Sprint Summary"
+                >
+                  Delete
+                </button>
+              </td>
+            </tr>
+
+            <tr>
+              <td>
+                <input
+                  type="checkbox"
+                  id="task-3-done"
+                  name="task_3_done"
+                  checked
+                />
+                <label for="task-3-done">Done</label>
+              </td>
+              <td>play</td>
+              <td>show the talent you have on football.</td>
+              <td><time datetime="2026-12-11">Dec 11, 2026</time></td>
+              <td>Medium</td>
+              <td>Health</td>
+              <td>Completed</td>
+              <td>
+                <button type="button" aria-label="Edit Morning 5km Run">
+                  Edit
+                </button>
+                <button type="button" aria-label="Delete Morning 5km Run">
+                  Delete
+                </button>
+              </td>
+            </tr>
+
+            <tr>
+              <td>
+                <input type="checkbox" id="task-4-done" name="task_4_done" />
+                <label for="task-4-done">Done</label>
+              </td>
+              <td>Shopping</td>
+              <td>Buy best bread.</td>
+              <td><time datetime="2026-12-13">Dec 13, 2026</time></td>
+              <td>Medium</td>
+              <td>Personal</td>
+              <td>Pending</td>
+              <td>
+                <button
+                  type="button"
+                  aria-label="Edit Grocery Shopping and Meal Prep"
+                >
+                  Edit
+                </button>
+                <button
+                  type="button"
+                  aria-label="Delete Grocery Shopping and Meal Prep"
+                >
+                  Delete
+                </button>
+              </td>
+            </tr>
+
+            <tr>
+              <td>
+                <input type="checkbox" id="task-5-done" name="task_5_done" />
+                <label for="task-5-done">Done</label>
+              </td>
+              <td>check</td>
+              <td>always u have to check your material</td>
+              <td><time datetime="2026-12-18">Dec 18, 2026</time></td>
+              <td>Low</td>
+              <td>Other</td>
+              <td>Pending</td>
+              <td>
+                <button
+                  type="button"
+                  aria-label="Edit Renew Library Membership"
+                >
+                  Edit
+                </button>
+                <button
+                  type="button"
+                  aria-label="Delete Renew Library Membership"
+                >
+                  Delete
+                </button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <!-- Milestone 6+: Categories and search/filter sections will be added inside <main> -->
     </main>
   </body>
 </html>
