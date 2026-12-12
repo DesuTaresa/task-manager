@@ -895,3 +895,137 @@ main {
     flex: 0 0 auto;
   }
 }
+/* ==========================================================================
+   Milestone 9: Footer & Overall Page Layout Refinements
+   ========================================================================== */
+
+/* Sticky-footer page shell */
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+main {
+  flex: 1;
+}
+
+/* Unified Section Heading & Spacing Rhythm */
+main h2 {
+  font-size: 1.375rem;
+  letter-spacing: -0.01em;
+  margin-bottom: var(--space-xs);
+}
+
+main > section:last-child {
+  margin-bottom: 0;
+}
+
+/* Workspace Grid: Form + Task List */
+.workspace-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-xl);
+  margin-bottom: var(--space-xl);
+}
+
+.workspace-grid #create-task,
+.workspace-grid #tasks {
+  margin-bottom: 0;
+}
+
+/* Desktop (1200px+): Form and Task List side by side */
+@media (min-width: 1200px) {
+  .workspace-grid {
+    grid-template-columns: 21rem minmax(0, 1fr);
+    gap: var(--space-lg);
+    align-items: start;
+  }
+
+  .workspace-grid .form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .workspace-grid .task-table th,
+  .workspace-grid .task-row td {
+    padding: 0.75rem 0.5rem;
+    font-size: 0.875rem;
+  }
+}
+
+/* Footer */
+.site-footer {
+  background-color: var(--color-text);
+  color: #cbd5e1;
+  border-top: 4px solid var(--color-primary);
+  margin-top: var(--space-xl);
+}
+
+.footer-container {
+  width: 100%;
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: var(--space-xl) var(--space-md);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-lg);
+}
+
+.site-footer h2 {
+  font-size: 1.125rem;
+  color: #ffffff;
+  margin-bottom: var(--space-sm);
+}
+
+.site-footer p {
+  font-size: 0.9375rem;
+  margin-bottom: var(--space-sm);
+}
+
+.site-footer p:last-child {
+  margin-bottom: 0;
+}
+
+.site-footer strong {
+  color: #ffffff;
+}
+
+.site-footer address {
+  font-style: normal;
+  font-size: 0.9375rem;
+  margin-bottom: var(--space-sm);
+  overflow-wrap: break-word;
+}
+
+.site-footer a {
+  color: #93c5fd;
+  text-decoration: underline;
+  transition: color 0.2s ease;
+}
+
+.site-footer a:hover {
+  color: #ffffff;
+}
+
+.site-footer a:focus-visible {
+  outline: 2px solid #93c5fd;
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+/* Tablet & Desktop Footer Layout */
+@media (min-width: 768px) {
+  .footer-container {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: flex-end;
+  }
+
+  .footer-info {
+    max-width: 36rem;
+  }
+
+  .footer-meta {
+    text-align: right;
+  }
+}

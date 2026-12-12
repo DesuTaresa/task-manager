@@ -63,353 +63,355 @@
           </article>
         </div>
       </section>
-      <section id="create-task" aria-labelledby="create-task-heading">
-        <h2 id="create-task-heading">Create a New Task</h2>
+      <div class="workspace-grid">
+        <section id="create-task" aria-labelledby="create-task-heading">
+          <h2 id="create-task-heading">Create a New Task</h2>
 
-        <form class="task-form" action="#" method="post">
-          <fieldset>
-            <legend>Task Details</legend>
+          <form class="task-form" action="#" method="post">
+            <fieldset>
+              <legend>Task Details</legend>
 
-            <p>
-              <label for="task-title">Task Title:</label>
-              <input
-                type="text"
-                id="task-title"
-                name="task_title"
-                placeholder="e.g., Complete HTML5 assignment"
-                required
-              />
-            </p>
-
-            <p>
-              <label for="task-description">Description:</label>
-              <textarea
-                id="task-description"
-                name="task_description"
-                rows="4"
-                cols="40"
-                placeholder="Add details about what needs to be done..."
-              ></textarea>
-            </p>
-
-            <p>
-              <label for="task-due-date">Due Date:</label>
-              <input
-                type="date"
-                id="task-due-date"
-                name="task_due_date"
-                required
-              />
-            </p>
-          </fieldset>
-
-          <fieldset>
-            <legend>Task Organization &amp; Reminder</legend>
-
-            <div class="form-grid">
               <p>
-                <label for="task-priority">Priority:</label>
-                <select id="task-priority" name="task_priority" required>
-                  <option value="">-- Select Priority --</option>
-                  <option value="low">Low</option>
-                  <option value="medium">Medium</option>
-                  <option value="high">High</option>
-                </select>
+                <label for="task-title">Task Title:</label>
+                <input
+                  type="text"
+                  id="task-title"
+                  name="task_title"
+                  placeholder="e.g., Complete HTML5 assignment"
+                  required
+                />
               </p>
 
               <p>
-                <label for="task-category">Category:</label>
-                <select id="task-category" name="task_category" required>
-                  <option value="">-- Select Category --</option>
-                  <option value="personal">Personal</option>
-                  <option value="education">Education</option>
-                  <option value="work">Work</option>
-                  <option value="health">Health</option>
-                  <option value="other">Other</option>
-                </select>
+                <label for="task-description">Description:</label>
+                <textarea
+                  id="task-description"
+                  name="task_description"
+                  rows="4"
+                  cols="40"
+                  placeholder="Add details about what needs to be done..."
+                ></textarea>
               </p>
 
               <p>
-                <label for="task-status">Status:</label>
-                <select id="task-status" name="task_status" required>
-                  <option value="">-- Select Status --</option>
-                  <option value="pending">Pending</option>
-                  <option value="in-progress">In Progress</option>
-                  <option value="completed">Completed</option>
-                </select>
+                <label for="task-due-date">Due Date:</label>
+                <input
+                  type="date"
+                  id="task-due-date"
+                  name="task_due_date"
+                  required
+                />
               </p>
-            </div>
+            </fieldset>
 
-            <p class="form-group--checkbox">
-              <input
-                type="checkbox"
-                id="task-reminder"
-                name="task_reminder"
-                value="yes"
-              />
-              <label for="task-reminder">Enable task reminder</label>
+            <fieldset>
+              <legend>Task Organization &amp; Reminder</legend>
+
+              <div class="form-grid">
+                <p>
+                  <label for="task-priority">Priority:</label>
+                  <select id="task-priority" name="task_priority" required>
+                    <option value="">-- Select Priority --</option>
+                    <option value="low">Low</option>
+                    <option value="medium">Medium</option>
+                    <option value="high">High</option>
+                  </select>
+                </p>
+
+                <p>
+                  <label for="task-category">Category:</label>
+                  <select id="task-category" name="task_category" required>
+                    <option value="">-- Select Category --</option>
+                    <option value="personal">Personal</option>
+                    <option value="education">Education</option>
+                    <option value="work">Work</option>
+                    <option value="health">Health</option>
+                    <option value="other">Other</option>
+                  </select>
+                </p>
+
+                <p>
+                  <label for="task-status">Status:</label>
+                  <select id="task-status" name="task_status" required>
+                    <option value="">-- Select Status --</option>
+                    <option value="pending">Pending</option>
+                    <option value="in-progress">In Progress</option>
+                    <option value="completed">Completed</option>
+                  </select>
+                </p>
+              </div>
+
+              <p class="form-group--checkbox">
+                <input
+                  type="checkbox"
+                  id="task-reminder"
+                  name="task_reminder"
+                  value="yes"
+                />
+                <label for="task-reminder">Enable task reminder</label>
+              </p>
+            </fieldset>
+
+            <p class="form-actions">
+              <button class="btn btn-primary" type="submit">Submit Task</button>
             </p>
-          </fieldset>
+          </form>
+        </section>
 
-          <p class="form-actions">
-            <button class="btn btn-primary" type="submit">Submit Task</button>
+        <section id="tasks" aria-labelledby="tasks-heading">
+          <h2 id="tasks-heading">My Tasks</h2>
+          <p class="section-intro">
+            Track your upcoming, in-progress, and completed tasks below.
           </p>
-        </form>
-      </section>
 
-      <section id="tasks" aria-labelledby="tasks-heading">
-        <h2 id="tasks-heading">My Tasks</h2>
-        <p class="section-intro">
-          Track your upcoming, in-progress, and completed tasks below.
-        </p>
+          <div class="table-container">
+            <table class="task-table">
+              <caption>
+                Current Personal and Professional Tasks
+              </caption>
+              <thead>
+                <tr>
+                  <th scope="col">Done</th>
+                  <th scope="col">Task Title</th>
+                  <th scope="col">Description</th>
+                  <th scope="col">Due Date</th>
+                  <th scope="col">Priority</th>
+                  <th scope="col">Category</th>
+                  <th scope="col">Status</th>
+                  <th scope="col">Actions</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr class="task-row">
+                  <td data-label="Done">
+                    <div class="task-done">
+                      <input
+                        type="checkbox"
+                        id="task-1-done"
+                        name="task_1_done"
+                      />
+                      <label for="task-1-done">Done</label>
+                    </div>
+                  </td>
+                  <td class="task-title" data-label="Task Title">Assignment</td>
+                  <td class="task-desc" data-label="Description">
+                    Complete HTML5 Bootcamp Assignment
+                  </td>
+                  <td data-label="Due Date">
+                    <time datetime="2026-12-12">Dec 12, 2026</time>
+                  </td>
+                  <td data-label="Priority">
+                    <span class="badge badge--high">High</span>
+                  </td>
+                  <td data-label="Category">Education</td>
+                  <td data-label="Status">
+                    <span class="badge badge--in-progress">In Progress</span>
+                  </td>
+                  <td data-label="Actions">
+                    <div class="task-actions">
+                      <button
+                        class="btn btn-sm btn-edit"
+                        type="button"
+                        aria-label="Edit Assignment"
+                      >
+                        Edit
+                      </button>
+                      <button
+                        class="btn btn-sm btn-delete"
+                        type="button"
+                        aria-label="Delete Assignment"
+                      >
+                        Delete
+                      </button>
+                    </div>
+                  </td>
+                </tr>
 
-        <div class="table-container">
-          <table class="task-table">
-            <caption>
-              Current Personal and Professional Tasks
-            </caption>
-            <thead>
-              <tr>
-                <th scope="col">Done</th>
-                <th scope="col">Task Title</th>
-                <th scope="col">Description</th>
-                <th scope="col">Due Date</th>
-                <th scope="col">Priority</th>
-                <th scope="col">Category</th>
-                <th scope="col">Status</th>
-                <th scope="col">Actions</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr class="task-row">
-                <td data-label="Done">
-                  <div class="task-done">
-                    <input
-                      type="checkbox"
-                      id="task-1-done"
-                      name="task_1_done"
-                    />
-                    <label for="task-1-done">Done</label>
-                  </div>
-                </td>
-                <td class="task-title" data-label="Task Title">Assignment</td>
-                <td class="task-desc" data-label="Description">
-                  Complete HTML5 Bootcamp Assignment
-                </td>
-                <td data-label="Due Date">
-                  <time datetime="2026-12-12">Dec 12, 2026</time>
-                </td>
-                <td data-label="Priority">
-                  <span class="badge badge--high">High</span>
-                </td>
-                <td data-label="Category">Education</td>
-                <td data-label="Status">
-                  <span class="badge badge--in-progress">In Progress</span>
-                </td>
-                <td data-label="Actions">
-                  <div class="task-actions">
-                    <button
-                      class="btn btn-sm btn-edit"
-                      type="button"
-                      aria-label="Edit Assignment"
-                    >
-                      Edit
-                    </button>
-                    <button
-                      class="btn btn-sm btn-delete"
-                      type="button"
-                      aria-label="Delete Assignment"
-                    >
-                      Delete
-                    </button>
-                  </div>
-                </td>
-              </tr>
+                <tr class="task-row">
+                  <td data-label="Done">
+                    <div class="task-done">
+                      <input
+                        type="checkbox"
+                        id="task-2-done"
+                        name="task_2_done"
+                      />
+                      <label for="task-2-done">Done</label>
+                    </div>
+                  </td>
+                  <td class="task-title" data-label="Task Title">Summary</td>
+                  <td class="task-desc" data-label="Description">
+                    Summarize what you done in the week.
+                  </td>
+                  <td data-label="Due Date">
+                    <time datetime="2026-12-14">Dec 14, 2026</time>
+                  </td>
+                  <td data-label="Priority">
+                    <span class="badge badge--high">High</span>
+                  </td>
+                  <td data-label="Category">Work</td>
+                  <td data-label="Status">
+                    <span class="badge badge--pending">Pending</span>
+                  </td>
+                  <td data-label="Actions">
+                    <div class="task-actions">
+                      <button
+                        class="btn btn-sm btn-edit"
+                        type="button"
+                        aria-label="Edit Summary"
+                      >
+                        Edit
+                      </button>
+                      <button
+                        class="btn btn-sm btn-delete"
+                        type="button"
+                        aria-label="Delete Summary"
+                      >
+                        Delete
+                      </button>
+                    </div>
+                  </td>
+                </tr>
 
-              <tr class="task-row">
-                <td data-label="Done">
-                  <div class="task-done">
-                    <input
-                      type="checkbox"
-                      id="task-2-done"
-                      name="task_2_done"
-                    />
-                    <label for="task-2-done">Done</label>
-                  </div>
-                </td>
-                <td class="task-title" data-label="Task Title">Summary</td>
-                <td class="task-desc" data-label="Description">
-                  Summarize what you done in the week.
-                </td>
-                <td data-label="Due Date">
-                  <time datetime="2026-12-14">Dec 14, 2026</time>
-                </td>
-                <td data-label="Priority">
-                  <span class="badge badge--high">High</span>
-                </td>
-                <td data-label="Category">Work</td>
-                <td data-label="Status">
-                  <span class="badge badge--pending">Pending</span>
-                </td>
-                <td data-label="Actions">
-                  <div class="task-actions">
-                    <button
-                      class="btn btn-sm btn-edit"
-                      type="button"
-                      aria-label="Edit Summary"
-                    >
-                      Edit
-                    </button>
-                    <button
-                      class="btn btn-sm btn-delete"
-                      type="button"
-                      aria-label="Delete Summary"
-                    >
-                      Delete
-                    </button>
-                  </div>
-                </td>
-              </tr>
+                <tr class="task-row task-row--completed">
+                  <td data-label="Done">
+                    <div class="task-done">
+                      <input
+                        type="checkbox"
+                        id="task-3-done"
+                        name="task_3_done"
+                        checked
+                      />
+                      <label for="task-3-done">Done</label>
+                    </div>
+                  </td>
+                  <td class="task-title" data-label="Task Title">play</td>
+                  <td class="task-desc" data-label="Description">
+                    show the talent you have on football.
+                  </td>
+                  <td data-label="Due Date">
+                    <time datetime="2026-12-11">Dec 11, 2026</time>
+                  </td>
+                  <td data-label="Priority">
+                    <span class="badge badge--medium">Medium</span>
+                  </td>
+                  <td data-label="Category">Health</td>
+                  <td data-label="Status">
+                    <span class="badge badge--completed">Completed</span>
+                  </td>
+                  <td data-label="Actions">
+                    <div class="task-actions">
+                      <button
+                        class="btn btn-sm btn-edit"
+                        type="button"
+                        aria-label="Edit play"
+                      >
+                        Edit
+                      </button>
+                      <button
+                        class="btn btn-sm btn-delete"
+                        type="button"
+                        aria-label="Delete play"
+                      >
+                        Delete
+                      </button>
+                    </div>
+                  </td>
+                </tr>
 
-              <tr class="task-row task-row--completed">
-                <td data-label="Done">
-                  <div class="task-done">
-                    <input
-                      type="checkbox"
-                      id="task-3-done"
-                      name="task_3_done"
-                      checked
-                    />
-                    <label for="task-3-done">Done</label>
-                  </div>
-                </td>
-                <td class="task-title" data-label="Task Title">play</td>
-                <td class="task-desc" data-label="Description">
-                  show the talent you have on football.
-                </td>
-                <td data-label="Due Date">
-                  <time datetime="2026-12-11">Dec 11, 2026</time>
-                </td>
-                <td data-label="Priority">
-                  <span class="badge badge--medium">Medium</span>
-                </td>
-                <td data-label="Category">Health</td>
-                <td data-label="Status">
-                  <span class="badge badge--completed">Completed</span>
-                </td>
-                <td data-label="Actions">
-                  <div class="task-actions">
-                    <button
-                      class="btn btn-sm btn-edit"
-                      type="button"
-                      aria-label="Edit play"
-                    >
-                      Edit
-                    </button>
-                    <button
-                      class="btn btn-sm btn-delete"
-                      type="button"
-                      aria-label="Delete play"
-                    >
-                      Delete
-                    </button>
-                  </div>
-                </td>
-              </tr>
+                <tr class="task-row">
+                  <td data-label="Done">
+                    <div class="task-done">
+                      <input
+                        type="checkbox"
+                        id="task-4-done"
+                        name="task_4_done"
+                      />
+                      <label for="task-4-done">Done</label>
+                    </div>
+                  </td>
+                  <td class="task-title" data-label="Task Title">Shopping</td>
+                  <td class="task-desc" data-label="Description">
+                    Buy best bread.
+                  </td>
+                  <td data-label="Due Date">
+                    <time datetime="2026-12-13">Dec 13, 2026</time>
+                  </td>
+                  <td data-label="Priority">
+                    <span class="badge badge--medium">Medium</span>
+                  </td>
+                  <td data-label="Category">Personal</td>
+                  <td data-label="Status">
+                    <span class="badge badge--pending">Pending</span>
+                  </td>
+                  <td data-label="Actions">
+                    <div class="task-actions">
+                      <button
+                        class="btn btn-sm btn-edit"
+                        type="button"
+                        aria-label="Edit Shopping"
+                      >
+                        Edit
+                      </button>
+                      <button
+                        class="btn btn-sm btn-delete"
+                        type="button"
+                        aria-label="Delete Shopping"
+                      >
+                        Delete
+                      </button>
+                    </div>
+                  </td>
+                </tr>
 
-              <tr class="task-row">
-                <td data-label="Done">
-                  <div class="task-done">
-                    <input
-                      type="checkbox"
-                      id="task-4-done"
-                      name="task_4_done"
-                    />
-                    <label for="task-4-done">Done</label>
-                  </div>
-                </td>
-                <td class="task-title" data-label="Task Title">Shopping</td>
-                <td class="task-desc" data-label="Description">
-                  Buy best bread.
-                </td>
-                <td data-label="Due Date">
-                  <time datetime="2026-12-13">Dec 13, 2026</time>
-                </td>
-                <td data-label="Priority">
-                  <span class="badge badge--medium">Medium</span>
-                </td>
-                <td data-label="Category">Personal</td>
-                <td data-label="Status">
-                  <span class="badge badge--pending">Pending</span>
-                </td>
-                <td data-label="Actions">
-                  <div class="task-actions">
-                    <button
-                      class="btn btn-sm btn-edit"
-                      type="button"
-                      aria-label="Edit Shopping"
-                    >
-                      Edit
-                    </button>
-                    <button
-                      class="btn btn-sm btn-delete"
-                      type="button"
-                      aria-label="Delete Shopping"
-                    >
-                      Delete
-                    </button>
-                  </div>
-                </td>
-              </tr>
-
-              <tr class="task-row">
-                <td data-label="Done">
-                  <div class="task-done">
-                    <input
-                      type="checkbox"
-                      id="task-5-done"
-                      name="task_5_done"
-                    />
-                    <label for="task-5-done">Done</label>
-                  </div>
-                </td>
-                <td class="task-title" data-label="Task Title">check</td>
-                <td class="task-desc" data-label="Description">
-                  always u have to check your material
-                </td>
-                <td data-label="Due Date">
-                  <time datetime="2026-12-18">Dec 18, 2026</time>
-                </td>
-                <td data-label="Priority">
-                  <span class="badge badge--low">Low</span>
-                </td>
-                <td data-label="Category">Other</td>
-                <td data-label="Status">
-                  <span class="badge badge--pending">Pending</span>
-                </td>
-                <td data-label="Actions">
-                  <div class="task-actions">
-                    <button
-                      class="btn btn-sm btn-edit"
-                      type="button"
-                      aria-label="Edit check"
-                    >
-                      Edit
-                    </button>
-                    <button
-                      class="btn btn-sm btn-delete"
-                      type="button"
-                      aria-label="Delete check"
-                    >
-                      Delete
-                    </button>
-                  </div>
-                </td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-      </section>
+                <tr class="task-row">
+                  <td data-label="Done">
+                    <div class="task-done">
+                      <input
+                        type="checkbox"
+                        id="task-5-done"
+                        name="task_5_done"
+                      />
+                      <label for="task-5-done">Done</label>
+                    </div>
+                  </td>
+                  <td class="task-title" data-label="Task Title">check</td>
+                  <td class="task-desc" data-label="Description">
+                    always u have to check your material
+                  </td>
+                  <td data-label="Due Date">
+                    <time datetime="2026-12-18">Dec 18, 2026</time>
+                  </td>
+                  <td data-label="Priority">
+                    <span class="badge badge--low">Low</span>
+                  </td>
+                  <td data-label="Category">Other</td>
+                  <td data-label="Status">
+                    <span class="badge badge--pending">Pending</span>
+                  </td>
+                  <td data-label="Actions">
+                    <div class="task-actions">
+                      <button
+                        class="btn btn-sm btn-edit"
+                        type="button"
+                        aria-label="Edit check"
+                      >
+                        Edit
+                      </button>
+                      <button
+                        class="btn btn-sm btn-delete"
+                        type="button"
+                        aria-label="Delete check"
+                      >
+                        Delete
+                      </button>
+                    </div>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </div>
 
       <section id="categories" aria-labelledby="categories-heading">
         <h2 id="categories-heading">Task Categories</h2>
@@ -498,24 +500,32 @@
         </form>
       </section>
     </main>
-    <footer id="about" aria-labelledby="about-heading">
-      <h2 id="about-heading">About TaskFlow</h2>
-      <p>
-        <strong>TaskFlow</strong> is a Personal Task Manager built with semantic
-        HTML5 to help organize daily responsibilities, track progress, and
-        categorize tasks clearly.
-      </p>
-      <p>
-        Developed by <strong>Desalegn Taresa</strong> — HTML Bootcamp Practical
-        Assignment.
-      </p>
+    <footer id="about" class="site-footer" aria-labelledby="about-heading">
+      <div class="footer-container">
+        <div class="footer-info">
+          <h2 id="about-heading">About TaskFlow</h2>
+          <p>
+            <strong>TaskFlow</strong> is a Personal Task Manager built with
+            semantic HTML5 to help organize daily responsibilities, track
+            progress, and categorize tasks clearly.
+          </p>
+          <p>
+            Developed by <strong>Desalegn Taresa</strong> — HTML Bootcamp
+            Practical Assignment.
+          </p>
+        </div>
 
-      <address>
-        Contact Developer:
-        <a href="mailto:desalegntaressa@gmail.com">desalegntaressa@gmail.com</a>
-      </address>
+        <div class="footer-meta">
+          <address>
+            Contact Developer:
+            <a href="mailto:desalegntaressa@gmail.com"
+              >desalegntaressa@gmail.com</a
+            >
+          </address>
 
-      <p><small>&copy; 2026 TaskFlow. All rights reserved.</small></p>
+          <p><small>&copy; 2026 TaskFlow. All rights reserved.</small></p>
+        </div>
+      </div>
     </footer>
   </body>
 </html>
