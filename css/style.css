@@ -603,7 +603,7 @@ main {
 
 .badge--in-progress {
   background-color: #dbeafe;
-  color: var(--color-primary);
+  color: var(--color-primary-hover);
 }
 
 .badge--pending {
@@ -1027,5 +1027,63 @@ main > section:last-child {
 
   .footer-meta {
     text-align: right;
+  }
+}
+/* ==========================================================================
+   Milestone 10: Responsive Edge Cases & Final Interaction Polish
+   ========================================================================== */
+
+html {
+  scroll-behavior: smooth;
+}
+
+/* Prevent inputs/selects from overflowing narrow 375px flex/grid tracks */
+.task-form input,
+.task-form select,
+.task-form textarea,
+.search-form input,
+.search-form select {
+  min-width: 0;
+}
+
+/* Give mobile form fields extra breathing room */
+.task-form,
+.search-form {
+  padding: var(--space-md);
+}
+
+/* Keep mobile multi-line task descriptions easy to read */
+.task-row .task-desc {
+  text-align: left;
+}
+
+/* Keep dates and button labels from breaking awkwardly across lines */
+.task-row time,
+.btn {
+  white-space: nowrap;
+}
+
+/* Keyboard focus ring for checkboxes & subtle button press feedback */
+input[type="checkbox"]:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+.btn:active {
+  transform: translateY(1px);
+}
+
+/* Restore generous card padding on tablet and desktop */
+@media (min-width: 768px) {
+  .task-form,
+  .search-form {
+    padding: var(--space-lg);
+  }
+}
+
+/* Restore standard table cell alignment on desktop */
+@media (min-width: 1024px) {
+  .task-row .task-desc {
+    text-align: left;
   }
 }
