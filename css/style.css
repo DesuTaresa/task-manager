@@ -811,3 +811,87 @@ main {
 .category-card--other {
   border-left-color: var(--color-text-muted);
 }
+/* ==========================================================================
+   Milestone 8: Search and Filtering Bar
+   ========================================================================== */
+
+#search-tasks {
+  margin-bottom: var(--space-xl);
+}
+
+.search-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: var(--space-lg);
+  box-shadow: var(--shadow-sm);
+}
+
+.search-field,
+.search-action {
+  margin-bottom: 0;
+}
+
+.search-field label {
+  display: block;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--color-text);
+  margin-bottom: var(--space-xs);
+}
+
+.search-form input[type="search"],
+.search-form select {
+  width: 100%;
+  min-height: 2.75rem;
+  font-family: inherit;
+  font-size: 0.9375rem;
+  color: var(--color-text);
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  padding: 0.5rem 0.75rem;
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.search-form input[type="search"]:hover,
+.search-form select:hover {
+  border-color: var(--color-text-muted);
+}
+
+.search-form input[type="search"]:focus,
+.search-form select:focus {
+  outline: none;
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+}
+
+.search-action .btn {
+  white-space: nowrap;
+}
+
+/* Tablet & Desktop: Organized horizontal filter bar */
+@media (min-width: 768px) {
+  .search-form {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: flex-end;
+  }
+
+  .search-field {
+    flex: 1 1 8.5rem;
+  }
+
+  .search-field--query {
+    flex: 2 1 13rem;
+  }
+
+  .search-action {
+    flex: 0 0 auto;
+  }
+}

@@ -451,13 +451,14 @@
           </article>
         </div>
       </section>
-
       <section id="search-tasks" aria-labelledby="search-tasks-heading">
         <h2 id="search-tasks-heading">Search and Filter Tasks</h2>
-        <p>Find specific tasks by name, category, or completion status.</p>
+        <p class="section-intro">
+          Find specific tasks by name, category, or completion status.
+        </p>
 
-        <form action="#" method="get">
-          <p>
+        <form class="search-form" action="#" method="get">
+          <p class="search-field search-field--query">
             <label for="search-query">Search Tasks:</label>
             <input
               type="search"
@@ -467,7 +468,7 @@
             />
           </p>
 
-          <p>
+          <p class="search-field">
             <label for="filter-category">Category:</label>
             <select id="filter-category" name="filter_category">
               <option value="all">All Categories</option>
@@ -479,7 +480,7 @@
             </select>
           </p>
 
-          <p>
+          <p class="search-field">
             <label for="filter-status">Status:</label>
             <select id="filter-status" name="filter_status">
               <option value="all">All Statuses</option>
@@ -489,8 +490,10 @@
             </select>
           </p>
 
-          <p>
-            <button type="submit">Search &amp; Filter</button>
+          <p class="search-action">
+            <button class="btn btn-primary" type="submit">
+              Search &amp; Filter
+            </button>
           </p>
         </form>
       </section>
