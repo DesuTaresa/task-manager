@@ -457,3 +457,281 @@ main {
     width: auto;
   }
 }
+/* ==========================================================================
+   Milestone 6: Task List, Badges & Action Buttons
+   ========================================================================== */
+
+#tasks {
+  margin-bottom: var(--space-xl);
+}
+
+.task-table,
+.task-table tbody {
+  display: block;
+  width: 100%;
+}
+
+.task-table caption {
+  display: block;
+  text-align: left;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--color-text-muted);
+  margin-bottom: var(--space-md);
+}
+
+/* Visually hide table headers on mobile while keeping them accessible */
+.task-table thead {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  border: 0;
+}
+
+.task-row {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-xs);
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: var(--space-md);
+  margin-bottom: var(--space-md);
+  box-shadow: var(--shadow-sm);
+}
+
+.task-row td {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-sm);
+  padding: var(--space-xs) 0;
+  border-bottom: 1px solid var(--color-border);
+  font-size: 0.9375rem;
+  text-align: right;
+}
+
+.task-row td:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.task-row td::before {
+  content: attr(data-label);
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--color-text-muted);
+  text-align: left;
+}
+
+.task-title {
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+.task-desc {
+  color: var(--color-text-muted);
+}
+
+/* Differentiate Completed Tasks */
+.task-row--completed {
+  background-color: var(--color-bg);
+  opacity: 0.85;
+}
+
+.task-row--completed .task-title,
+.task-row--completed .task-desc {
+  text-decoration: line-through;
+  color: var(--color-text-muted);
+}
+
+.task-done {
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+}
+
+.task-done input[type="checkbox"] {
+  width: 1.125rem;
+  height: 1.125rem;
+  accent-color: var(--color-primary);
+  cursor: pointer;
+}
+
+.task-done label {
+  font-size: 0.875rem;
+  cursor: pointer;
+}
+
+/* Priority & Status Badges */
+.badge {
+  display: inline-block;
+  padding: 0.25rem 0.625rem;
+  border-radius: 9999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.badge--high {
+  background-color: var(--color-danger-bg);
+  color: var(--color-danger);
+}
+
+.badge--medium {
+  background-color: var(--color-warning-bg);
+  color: var(--color-warning);
+}
+
+.badge--low {
+  background-color: #e0f2fe;
+  color: #0369a1;
+}
+
+.badge--completed {
+  background-color: var(--color-success-bg);
+  color: var(--color-success);
+}
+
+.badge--in-progress {
+  background-color: #dbeafe;
+  color: var(--color-primary);
+}
+
+.badge--pending {
+  background-color: #f1f5f9;
+  color: var(--color-text-muted);
+}
+
+/* Task Action Buttons */
+.task-actions {
+  display: flex;
+  gap: var(--space-xs);
+}
+
+.btn-sm {
+  min-height: 2.25rem;
+  padding: 0.375rem 0.75rem;
+  font-size: 0.8125rem;
+}
+
+.btn-edit {
+  background-color: var(--color-surface);
+  color: var(--color-primary);
+  border-color: var(--color-border);
+}
+
+.btn-edit:hover {
+  background-color: #eff6ff;
+  border-color: var(--color-primary);
+}
+
+.btn-delete {
+  background-color: var(--color-surface);
+  color: var(--color-danger);
+  border-color: var(--color-border);
+}
+
+.btn-delete:hover {
+  background-color: var(--color-danger-bg);
+  border-color: var(--color-danger);
+}
+
+/* Tablet: 2-column CSS Grid of task cards */
+@media (min-width: 768px) {
+  .task-table tbody {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-md);
+  }
+
+  .task-row {
+    margin-bottom: 0;
+  }
+}
+
+/* Desktop: Full SaaS data table */
+@media (min-width: 1024px) {
+  .table-container {
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-sm);
+    overflow-x: auto;
+  }
+
+  .task-table {
+    display: table;
+    width: 100%;
+    border-collapse: collapse;
+  }
+
+  .task-table caption {
+    display: table-caption;
+    padding: var(--space-md) var(--space-lg);
+    margin-bottom: 0;
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .task-table thead {
+    position: static;
+    width: auto;
+    height: auto;
+    margin: 0;
+    overflow: visible;
+    clip: auto;
+    display: table-header-group;
+    background-color: var(--color-bg);
+  }
+
+  .task-table tbody {
+    display: table-row-group;
+  }
+
+  .task-row {
+    display: table-row;
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
+    padding: 0;
+    transition: background-color 0.15s ease;
+  }
+
+  .task-row:hover {
+    background-color: var(--color-bg);
+  }
+
+  .task-table th,
+  .task-row td {
+    display: table-cell;
+    text-align: left;
+    padding: var(--space-md);
+    border-bottom: 1px solid var(--color-border);
+    vertical-align: middle;
+  }
+
+  .task-table th {
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--color-text-muted);
+    white-space: nowrap;
+  }
+
+  .task-row td::before {
+    content: none;
+  }
+
+  .task-row:last-child td {
+    border-bottom: none;
+  }
+}
